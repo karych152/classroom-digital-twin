@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Цифровой двойник учебного класса</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #faf5ff;
+      --bg-surface: #ffffff;
+      --bg-soft: #f3e8ff;
+      --purple-dark: #3b0764;
+      --purple-deep: #581c87;
+      --purple-mid: #7e22ce;
+      --purple-accent: #9333ea;
+      --orange-accent: #ea580c;
+      --orange-bright: #f97316;
+      --orange-soft: #ffedd5;
+      --emerald: #059669;
+      --amber: #d97706;
+      --red: #dc2626;
+      --text-main: #1e1b4b;
+      --text-muted: #5b4b7a;
+      --border: #e9d5ff;
+      --shadow-sm: 0 2px 10px rgba(88, 28, 135, 0.06);
+      --shadow-md: 0 12px 28px rgba(88, 28, 135, 0.11);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    h1, h2, h3, .brand-title {
+      font-family: 'Manrope', sans-serif;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* 1. Sticky Navigation Header */
+    header.site-header {
+      background: linear-gradient(135deg, var(--purple-deep) 0%, var(--purple-mid) 100%);
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 18px rgba(88, 28, 135, 0.22);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--orange-bright), var(--orange-accent));
+      display: grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.38);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #f3e8ff;
+    }
+
+    nav.top-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    nav.top-nav a {
+      color: #f5f3ff;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: all 0.18s ease;
+    }
+
+    nav.top-nav a:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    nav.top-nav a.cta-pill {
+      background: linear-gradient(135deg, var(--orange-bright), var(--orange-accent));
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.32);
+    }
+
+    nav.top-nav a.cta-pill:hover {
+      filter: brightness(1.06);
+    }
+
+    /* 2. Hero Banner */
+    section.hero {
+      background: linear-gradient(155deg, var(--purple-dark) 0%, var(--purple-deep) 50%, var(--purple-mid) 100%);
+      color: #ffffff;
+      padding: 36px 0 34px;
+      border-bottom: 4px solid var(--orange-bright);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.3), rgba(234, 88, 12, 0.22));
+      border: 1px solid rgba(253, 186, 116, 0.55);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffedd5;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 3.6vw, 38px);
+      line-height: 1.18;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span {
+      color: #fdba74;
+    }
+
+    .hero p.lead {
+      font-size: 15px;
+      color: #f3e8ff;
+      max-width: 640px;
+      margin-bottom: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.16s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--orange-bright), var(--orange-accent));
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.32);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.26);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--purple-deep);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--orange-bright);
+      color: var(--orange-accent);
+      background: #fff7ed;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+    }
+
+    .btn.active-mode {
+      background: var(--purple-accent);
+      color: #ffffff;
+      border-color: var(--purple-accent);
+    }
+
+    .meta-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      backdrop-filter: blur(8px);
+    }
+
+    .meta-card h3 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #fdba74;
+      margin-bottom: 10px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 13px;
+    }
+
+    .meta-row:last-child {
+      border-bottom: none;
+    }
+
+    .meta-label {
+      color: #e9d5ff;
+    }
+
+    .meta-val {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* 3. Live 4-Card Telemetry Strip */
+    .telemetry-strip {
+      margin-top: -18px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--orange-bright);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .kpi-title {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--purple-deep);
+      margin-top: 2px;
+    }
+
+    .kpi-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-ok {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .badge-warn {
+      background: var(--orange-soft);
+      color: #9a3412;
+    }
+
+    .badge-crit {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* Sections */
+    section.content-section {
+      padding: 36px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--orange-accent);
+      margin-bottom: 4px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(22px, 2.7vw, 28px);
+      font-weight: 800;
+      color: var(--purple-deep);
+    }
+
+    .section-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 560px;
+    }
+
+    /* 4. Interactive 3D Twin Workspace */
+    .twin-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .scene-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .scene-toolbar {
+      padding: 12px 14px;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .layer-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .layer-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .layer-btn:hover {
+      border-color: var(--orange-bright);
+      color: var(--orange-accent);
+    }
+
+    .layer-btn.active {
+      background: linear-gradient(135deg, var(--purple-deep), var(--purple-accent));
+      color: #ffffff;
+      border-color: var(--purple-deep);
+    }
+
+    .view-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .viewport-wrap {
+      position: relative;
+      width: 100%;
+      height: 460px;
+      background: #1a0b2e;
+      overflow: hidden;
+    }
+
+    #three-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .fallback-canvas {
+      width: 100%;
+      height: 100%;
+      display: none;
+    }
+
+    .scene-overlay-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .chip-dark {
+      background: rgba(59, 7, 100, 0.86);
+      color: #ffffff;
+      border: 1px solid rgba(253, 186, 116, 0.45);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      backdrop-filter: blur(4px);
+    }
+
+    .legend-bar {
+      padding: 11px 14px;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+
+    .gradient-track {
+      flex: 1;
+      min-width: 170px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981 0%, #eab308 50%, #ef4444 100%);
+      border: 1px solid rgba(88, 28, 135, 0.16);
+    }
+
+    /* Controls & Recommendations Side Panel */
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--purple-deep);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sim-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .sensor-sliders {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 8px;
+    }
+
+    .slider-item {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+    }
+
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      margin-bottom: 4px;
+    }
+
+    .slider-top strong {
+      color: var(--purple-deep);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--orange-bright);
+      cursor: pointer;
+    }
+
+    #trend-canvas {
+      width: 100%;
+      height: 120px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: block;
+    }
+
+    .rec-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rec-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border-left: 4px solid var(--emerald);
+      background: #f0fdf4;
+      font-size: 12.5px;
+      color: var(--text-main);
+    }
+
+    .rec-item.warn {
+      border-left-color: var(--orange-bright);
+      background: #fff7ed;
+    }
+
+    .rec-item.crit {
+      border-left-color: var(--red);
+      background: #fef2f2;
+    }
+
+    .rec-item.tip {
+      border-left-color: var(--purple-accent);
+      background: var(--bg-soft);
+    }
+
+    /* 5. Compact About Section */
+    .about-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--orange-bright);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .about-col h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--purple-deep);
+      margin-bottom: 6px;
+    }
+
+    .about-col p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Clean Purple Footer */
+    footer {
+      background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple-deep) 100%);
+      color: #f3e8ff;
+      padding: 22px 0;
+      margin-top: 24px;
+      font-size: 13px;
+      border-top: 3px solid var(--orange-bright);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .twin-layout,
+      .about-card {
+        grid-template-columns: 1fr;
+      }
+
+      .telemetry-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .telemetry-grid,
+      .preset-grid,
+      .action-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .viewport-wrap {
+        height: 360px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. Sticky Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <div class="brand-badge">3D</div>
+        <div>
+          <div class="brand-title">Цифровой двойник класса</div>
+          <div class="brand-sub">IoT-мониторинг • Тепловые карты • Рекомендации СанПиН</div>
+        </div>
+      </a>
+      <nav class="top-nav">
+        <a href="#twin">3D-двойник</a>
+        <a href="#about" class="cta-pill">О проекте</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 2. Hero Banner -->
+  <section id="top" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-kicker mono">ПРОЕКТНО-ИССЛЕДОВАТЕЛЬСКАЯ РАБОТА • 2026</div>
+        <h1>Цифровой двойник учебного класса в <span>реальном времени</span></h1>
+        <p class="lead">
+          Интерактивная 3D-модель кабинета (9 × 6 × 3,2 м) с наложением тепловых карт температуры, CO₂, освещённости и шума по методу обратных расстояний (IDW) и подсказками по нормативам СанПиН.
+        </p>
+        <div class="hero-actions">
+          <a href="#twin" class="btn btn-primary">Открыть 3D-сцену</a>
+          <a href="#about" class="btn btn-secondary">О проекте</a>
+        </div>
+      </div>
+
+      <div class="meta-card">
+        <h3>Паспорт проекта</h3>
+        <div class="meta-row">
+          <span class="meta-label">Автор</span>
+          <span class="meta-val">Сухочёв Максим Денисович, 10 «И» класс</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Школа</span>
+          <span class="meta-val">ГБОУ «Московская международная школа»</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Руководитель</span>
+          <span class="meta-val">Белобородов Пётр Игоревич (физика)</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Узлы и модель</span>
+          <span class="meta-val mono">4 × ESP32 • Three.js • 54 м²</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Live 4-Card Telemetry Status Bar -->
+  <div class="container telemetry-strip">
+    <div class="telemetry-grid">
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-title">Средний CO₂</div>
+          <div id="kpi-co2" class="kpi-value mono">545 ppm</div>
+        </div>
+        <span id="badge-co2" class="kpi-badge badge-ok">Норма</span>
+      </div>
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-title">Средняя температура</div>
+          <div id="kpi-temp" class="kpi-value mono">21,5 °C</div>
+        </div>
+        <span id="badge-temp" class="kpi-badge badge-ok">Норма</span>
+      </div>
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-title">Средняя освещённость</div>
+          <div id="kpi-light" class="kpi-value mono">389 лк</div>
+        </div>
+        <span id="badge-light" class="kpi-badge badge-ok">Норма</span>
+      </div>
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-title">Средний шум</div>
+          <div id="kpi-noise" class="kpi-value mono">42 дБА</div>
+        </div>
+        <span id="badge-noise" class="kpi-badge badge-ok">Тихо</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Interactive 3D Classroom Twin Section -->
+  <section id="twin" class="content-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Интерактивный модуль</div>
+          <h2>3D-двойник кабинета и тепловая карта</h2>
+        </div>
+        <p class="section-desc">
+          Переключайте слои параметров, запускайте симуляцию урока или двигайте ползунки датчиков, чтобы увидеть изменение тепловой карты на высоте ~1,1 м и актуальные рекомендации.
+        </p>
+      </div>
+
+      <div class="twin-layout">
+        <div class="scene-panel">
+          <div class="scene-toolbar">
+            <div class="layer-tabs" role="group" aria-label="Слой тепловой карты">
+              <button class="layer-btn active" data-layer="co2">CO₂ (ppm)</button>
+              <button class="layer-btn" data-layer="temp">Температура (°C)</button>
+              <button class="layer-btn" data-layer="light">Освещённость (лк)</button>
+              <button class="layer-btn" data-layer="noise">Шум (дБА)</button>
+            </div>
+            <div class="view-actions">
+              <button id="btn-reset-view" class="btn btn-outline btn-sm">Сброс вида</button>
+              <button id="btn-top-view" class="btn btn-outline btn-sm">Обзор сверху</button>
+            </div>
+          </div>
+
+          <div class="viewport-wrap">
+            <canvas id="three-canvas"></canvas>
+            <canvas id="fallback-2d-canvas" class="fallback-canvas"></canvas>
+            <div class="scene-overlay-top">
+              <div id="scene-status-chip" class="chip-dark mono">Урок: 0 мин • Окна закрыты</div>
+              <div id="scene-hint-chip" class="chip-dark">ЛКМ — вращение • Колёсико — зум</div>
+            </div>
+          </div>
+
+          <div class="legend-bar">
+            <span id="legend-min" class="mono">400 ppm</span>
+            <div class="gradient-track"></div>
+            <span id="legend-max" class="mono">1500 ppm</span>
+            <span id="legend-norm" class="mono" style="color: var(--orange-accent); font-weight: 600;">Норма: ≤ 800 ppm</span>
+          </div>
+        </div>
+
+        <div class="side-stack">
+          <div class="panel-card">
+            <h3>
+              <span>Симуляция урока и быстрые сценарии</span>
+              <span id="sim-clock" class="mono" style="font-size: 12.5px; color: var(--orange-accent);">0 мин</span>
+            </h3>
+            <div class="sim-row">
+              <button id="btn-play" class="btn btn-primary btn-sm">Пауза</button>
+              <div style="display: flex; gap: 4px;">
+                <button class="btn btn-outline btn-sm speed-btn active-mode" data-speed="1">1×</button>
+                <button class="btn btn-outline btn-sm speed-btn" data-speed="3">3×</button>
+                <button class="btn btn-outline btn-sm speed-btn" data-speed="8">8×</button>
+              </div>
+            </div>
+
+            <div class="preset-grid">
+              <button class="btn btn-outline btn-sm preset-btn" data-preset="start">Начало урока (0 мин)</button>
+              <button class="btn btn-outline btn-sm preset-btn" data-preset="mid">30-я минута урока</button>
+              <button class="btn btn-outline btn-sm preset-btn" data-preset="end">Конец урока (45 мин)</button>
+              <button class="btn btn-outline btn-sm preset-btn" data-preset="aired">После проветривания</button>
+            </div>
+
+            <div class="action-grid">
+              <button id="act-air" class="btn btn-outline btn-sm">Проветрить 7 мин</button>
+              <button id="act-light" class="btn btn-outline btn-sm">Свет на 3-й ряд</button>
+              <button id="act-desk" class="btn btn-outline btn-sm">1-й ряд от батареи</button>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>
+              <span>Показания 4 узлов датчиков</span>
+              <span id="active-layer-label" class="mono" style="font-size: 12px; color: var(--text-muted);">CO₂</span>
+            </h3>
+            <div id="sensor-sliders" class="sensor-sliders"></div>
+          </div>
+
+          <div class="panel-card">
+            <h3>
+              <span>Динамика за урок</span>
+              <span id="trend-caption" class="mono" style="font-size: 11.5px; color: var(--text-muted);">0 → 45 мин</span>
+            </h3>
+            <canvas id="trend-canvas" width="420" height="120"></canvas>
+          </div>
+
+          <div class="panel-card">
+            <h3>Рекомендации системы (СанПиН)</h3>
+            <ul id="rec-list" class="rec-list"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Compact About Section -->
+  <section id="about" class="content-section" style="padding-top: 8px;">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">О проекте</div>
+          <h2>Суть проекта, нормы и аппаратная база</h2>
+        </div>
+        <p class="section-desc">
+          Веб-двойник кабинета (54 м²) с интерполяцией IDW на высоте 1,1 м и автоматическими подсказками по СанПиН.
+        </p>
+      </div>
+
+      <div class="about-card">
+        <div class="about-col">
+          <h3>Концепция и визуализация</h3>
+          <p>
+            Четыре точки замеров формируют непрерывную тепловую карту в зоне дыхания и внимания сидящего ученика (~1,1 м), помогая выявлять духоту, нехватку света и локальный перегрев у окна.
+          </p>
+        </div>
+        <div class="about-col">
+          <h3>Стек датчиков ESP32</h3>
+          <p>
+            Каждый узел на базе ESP32 объединяет NDIR-датчик CO₂ (MH-Z19B), датчик температуры и влажности (BME280), люксметр (BH1750) и акустический модуль (MAX4466) для оценки параметров по СанПиН.
+          </p>
+        </div>
+        <div class="about-col">
+          <h3>Практические решения</h3>
+          <p>
+            Сквозное проветривание 5–7 минут на перемене, раздельное включение светильников над дальними рядами и смещение 1-го ряда от батарей отопления поддерживают комфорт без лишних затрат.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clean Purple Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>Цифровой двойник учебного класса • Сухочёв Максим, 10 «И», ГБОУ «Московская международная школа»</div>
+      <div class="mono">Руководитель: Белобородов П. И. • 2026</div>
+    </div>
+  </footer>
+
+  <script type="module">
+    const ROOM = { w: 9.0, d: 6.0, h: 3.2 };
+
+    // 4 sensor beacons: У окна, Центр класса, У доски, 3-й ряд / дверь
+    // Coordinate convention: X along 9m length [-4.5..4.5] (+X is front blackboard wall), Z along 6m width [-3..3] (-Z is window wall)
+    const SENSORS = [
+      { id: "window", name: "У окна", x: -2.0, z: -2.1, vals: { co2: 560, temp: 22.8, light: 540, noise: 41 } },
+      { id: "center", name: "Центр класса", x: 0.2, z: 0.0, vals: { co2: 540, temp: 21.2, light: 360, noise: 43 } },
+      { id: "board",  name: "У доски", x: 3.5, z: -0.4, vals: { co2: 550, temp: 21.5, light: 410, noise: 46 } },
+      { id: "back",   name: "3-й ряд / дверь", x: -2.8, z: 2.1, vals: { co2: 530, temp: 20.6, light: 245, noise: 39 } }
+    ];
+
+    const LAYERS = {
+      co2:   { label: "CO₂", unit: "ppm", min: 400, max: 1500, normText: "Норма: ≤ 800 ppm", decimals: 0, step: 10 },
+      temp:  { label: "Температура", unit: "°C", min: 16, max: 28, normText: "Норма: 18–24 °C", decimals: 1, step: 0.2 },
+      light: { label: "Освещённость", unit: "лк", min: 120, max: 750, normText: "Норма: 300–500 лк", decimals: 0, step: 10 },
+      noise: { label: "Шум", unit: "дБА", min: 30, max: 75, normText: "Норма: ≤ 55 дБА", decimals: 0, step: 1 }
+    };
+
+    const state = {
+      layer: "co2",
+      minute: 0,
+      playing: true,
+      speed: 1,
+      windowsOpen: false,
+      rearLightsBoost: false,
+      firstRowShifted: false,
+      history: {
+        co2: [545],
+        temp: [21.5],
+        light: [389],
+        noise: [42]
+      }
+    };
+
+    function avgVal(layerKey) {
+      const sum = SENSORS.reduce((acc, s) => acc + s.vals[layerKey], 0);
+      return sum / SENSORS.length;
+    }
+
+    function scoreRisk(layerKey, v) {
+      if (layerKey === "co2") {
+        if (v <= 850) return 0.05;
+        if (v <= 1050) return 0.52;
+        return Math.min(1, 0.65 + (v - 1050) / 600);
+      }
+      if (layerKey === "temp") {
+        if (v >= 18 && v <= 24) return 0.08;
+        const diff = v < 18 ? (18 - v) / 4 : (v - 24) / 4;
+        return Math.min(1, 0.45 + diff * 0.55);
+      }
+      if (layerKey === "light") {
+        if (v >= 300 && v <= 550) return 0.08;
+        if (v < 300) return Math.min(1, 0.45 + (300 - v) / 220);
+        return Math.min(1, 0.45 + (v - 550) / 350);
+      }
+      if (v <= 52) return 0.08;
+      if (v <= 62) return 0.55;
+      return Math.min(1, 0.65 + (v - 62) / 18);
+    }
+
+    // Smooth green-to-yellow-to-red gradient
+    function riskToRgb(t) {
+      const clamped = Math.max(0, Math.min(1, t));
+      let r, g, b;
+      if (clamped < 0.5) {
+        const k = clamped * 2;
+        r = Math.round(16 + (234 - 16) * k);
+        g = Math.round(185 + (179 - 185) * k);
+        b = Math.round(129 + (8 - 129) * k);
+      } else {
+        const k = (clamped - 0.5) * 2;
+        r = Math.round(234 + (239 - 234) * k);
+        g = Math.round(179 + (68 - 179) * k);
+        b = Math.round(8 + (68 - 8) * k);
+      }
+      return [r, g, b];
+    }
+
+    // Inverse Distance Weighting (IDW, power p = 2)
+    function idwValue(x, z, layerKey) {
+      let num = 0;
+      let den = 0;
+      for (const s of SENSORS) {
+        const dx = x - s.x;
+        const dz = z - s.z;
+        const d2 = dx * dx + dz * dz;
+        if (d2 < 0.0004) return s.vals[layerKey];
+        const w = 1 / d2;
+        num += s.vals[layerKey] * w;
+        den += w;
+      }
+      return num / den;
+    }
+
+    // Build UI Sliders
+    const slidersContainer = document.getElementById("sensor-sliders");
+    function buildSliders() {
+      slidersContainer.innerHTML = "";
+      const meta = LAYERS[state.layer];
+      SENSORS.forEach((s, idx) => {
+        const val = s.vals[state.layer];
+        const div = document.createElement("div");
+        div.className = "slider-item";
+        div.innerHTML = `
+          <div class="slider-top">
+            <strong>${s.name}</strong>
+            <span id="sval-${idx}" class="mono">${val.toFixed(meta.decimals)} ${meta.unit}</span>
+          </div>
+          <input id="sinput-${idx}" type="range" min="${meta.min}" max="${meta.max}" step="${meta.step}" value="${val}" />
+        `;
+        slidersContainer.appendChild(div);
+        const input = div.querySelector("input");
+        input.addEventListener("input", (e) => {
+          const nv = parseFloat(e.target.value);
+          s.vals[state.layer] = nv;
+          document.getElementById(`sval-${idx}`).textContent = `${nv.toFixed(meta.decimals)} ${meta.unit}`;
+          updateAllUI();
+        });
+      });
+    }
+
+    function syncSliderValues() {
+      const meta = LAYERS[state.layer];
+      SENSORS.forEach((s, idx) => {
+        const inp = document.getElementById(`sinput-${idx}`);
+        const lbl = document.getElementById(`sval-${idx}`);
+        if (inp && lbl) {
+          inp.value = s.vals[state.layer];
+          lbl.textContent = `${s.vals[state.layer].toFixed(meta.decimals)} ${meta.unit}`;
+        }
+      });
+    }
+
+    function setBadge(el, statusType, text) {
+      el.className = "kpi-badge";
+      if (statusType === "ok") {
+        el.classList.add("badge-ok");
+      } else if (statusType === "warn") {
+        el.classList.add("badge-warn");
+      } else {
+        el.classList.add("badge-crit");
+      }
+      el.textContent = text;
+    }
+
+    function updateKPIs() {
+      const co2 = avgVal("co2");
+      const temp = avgVal("temp");
+      const light = avgVal("light");
+      const noise = avgVal("noise");
+
+      document.getElementById("kpi-co2").textContent = `${Math.round(co2)} ppm`;
+      document.getElementById("kpi-temp").textContent = `${temp.toFixed(1)} °C`;
+      document.getElementById("kpi-light").textContent = `${Math.round(light)} лк`;
+      document.getElementById("kpi-noise").textContent = `${Math.round(noise)} дБА`;
+
+      const bCo2 = document.getElementById("badge-co2");
+      if (co2 <= 850) setBadge(bCo2, "ok", "Норма");
+      else if (co2 <= 1050) setBadge(bCo2, "warn", "Внимание");
+      else setBadge(bCo2, "crit", "Душно");
+
+      const bTemp = document.getElementById("badge-temp");
+      if (temp >= 18 && temp <= 24) setBadge(bTemp, "ok", "Норма");
+      else setBadge(bTemp, "warn", "Внимание");
+
+      const bLight = document.getElementById("badge-light");
+      if (light >= 300 && light <= 550) setBadge(bLight, "ok", "Норма");
+      else setBadge(bLight, "warn", "Свет");
+
+      const bNoise = document.getElementById("badge-noise");
+      if (noise <= 52) setBadge(bNoise, "ok", "Тихо");
+      else if (noise <= 62) setBadge(bNoise, "warn", "Внимание");
+      else setBadge(bNoise, "crit", "Шум");
+    }
+
+    function updateRecommendations() {
+      const list = document.getElementById("rec-list");
+      const items = [];
+      const maxCo2 = Math.max(...SENSORS.map(s => s.vals.co2));
+      const avgCo2 = avgVal("co2");
+      const winTemp = SENSORS[0].vals.temp;
+      const backLight = SENSORS[3].vals.light;
+      const maxNoise = Math.max(...SENSORS.map(s => s.vals.noise));
+
+      if (maxCo2 >= 1000) {
+        items.push({
+          cls: "crit",
+          text: `Уровень CO₂ достигает ${Math.round(maxCo2)} ppm (средний ${Math.round(avgCo2)} ppm). Рекомендуется сквозное проветривание 5–7 минут на перемене.`
+        });
+      } else if (maxCo2 >= 820) {
+        items.push({
+          cls: "warn",
+          text: `Концентрация CO₂ приближается к порогу (${Math.round(maxCo2)} ppm). Запланируйте проветривание на ближайшей перемене.`
+        });
+      } else {
+        items.push({
+          cls: "",
+          text: `Воздухообмен в норме (максимум CO₂ ${Math.round(maxCo2)} ppm). Параметры микроклимата поддерживают концентрацию внимания.`
+        });
+      }
+
+      if (backLight < 300 && !state.rearLightsBoost) {
+        items.push({
+          cls: "warn",
+          text: `На 3-м ряду освещённость ${Math.round(backLight)} лк (< 300 лк по СанПиН). Включите светильники над дальним рядом.`
+        });
+      } else {
+        items.push({
+          cls: "tip",
+          text: `Освещённость на 3-м ряду ${Math.round(backLight)} лк. Раздельное управление линиями света повышает комфорт и экономит энергию.`
+        });
+      }
+
+      if (winTemp > 24.2 && !state.firstRowShifted) {
+        items.push({
+          cls: "warn",
+          text: `У окна температура ${winTemp.toFixed(1)} °C. Сдвиньте 1-й ряд от батареи отопления вглубь класса.`
+        });
+      } else if (winTemp < 18.0) {
+        items.push({
+          cls: "warn",
+          text: `У окна температура ${winTemp.toFixed(1)} °C (< 18 °C). Сократите проветривание и проверьте закрытие окон.`
+        });
+      }
+
+      if (maxNoise > 58) {
+        items.push({
+          cls: "warn",
+          text: `Уровень шума ${Math.round(maxNoise)} дБА превышает комфортный порог. Сделайте паузу для восстановления рабочей тишины.`
+        });
+      }
+
+      list.innerHTML = items.map(it => `<li class="rec-item ${it.cls}">${it.text}</li>`).join("");
+    }
+
+    function drawTrendChart() {
+      const c = document.getElementById("trend-canvas");
+      const ctx = c.getContext("2d");
+      const w = c.width;
+      const h = c.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const meta = LAYERS[state.layer];
+      const series = state.history[state.layer];
+
+      ctx.strokeStyle = "#e9d5ff";
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 3; i++) {
+        const y = 12 + ((h - 24) * i) / 3;
+        ctx.beginPath();
+        ctx.moveTo(36, y);
+        ctx.lineTo(w - 12, y);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = "#5b4b7a";
+      ctx.font = "10px 'JetBrains Mono', monospace";
+      ctx.fillText(String(meta.max), 4, 16);
+      ctx.fillText(String(meta.min), 4, h - 10);
+
+      if (!series || series.length < 2) return;
+
+      const plotW = w - 48;
+      const plotH = h - 24;
+
+      ctx.strokeStyle = "#7e22ce";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      series.forEach((v, idx) => {
+        const x = 36 + (plotW * idx) / Math.max(1, series.length - 1);
+        const norm = (v - meta.min) / Math.max(0.001, meta.max - meta.min);
+        const clamped = Math.max(0, Math.min(1, norm));
+        const y = 12 + plotH * (1 - clamped);
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      const lastV = series[series.length - 1];
+      const lastNorm = Math.max(0, Math.min(1, (lastV - meta.min) / Math.max(0.001, meta.max - meta.min)));
+      const lx = 36 + plotW;
+      const ly = 12 + plotH * (1 - lastNorm);
+      ctx.fillStyle = "#f97316";
+      ctx.beginPath();
+      ctx.arc(lx, ly, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Heatmap texture generation (shared by 3D & 2D fallback)
+    const hmCanvas = document.createElement("canvas");
+    hmCanvas.width = 180;
+    hmCanvas.height = 120;
+    const hmCtx = hmCanvas.getContext("2d");
+
+    function renderHeatmapCanvas() {
+      const w = hmCanvas.width;
+      const h = hmCanvas.height;
+      const img = hmCtx.createImageData(w, h);
+      const data = img.data;
+
+      for (let py = 0; py < h; py++) {
+        const z = ((py / (h - 1)) - 0.5) * ROOM.d;
+        for (let px = 0; px < w; px++) {
+          const x = ((px / (w - 1)) - 0.5) * ROOM.w;
+          const val = idwValue(x, z, state.layer);
+          const risk = scoreRisk(state.layer, val);
+          const [r, g, b] = riskToRgb(risk);
+          const idx = (py * w + px) * 4;
+          data[idx] = r;
+          data[idx + 1] = g;
+          data[idx + 2] = b;
+          data[idx + 3] = 178;
+        }
+      }
+      hmCtx.putImageData(img, 0, 0);
+    }
+
+    // 2D fallback renderer if WebGL / Three.js fails to load
+    const fbCanvas = document.getElementById("fallback-2d-canvas");
+    const fbCtx = fbCanvas.getContext("2d");
+    let useFallback2D = false;
+
+    function renderFallback2D() {
+      const rect = fbCanvas.getBoundingClientRect();
+      fbCanvas.width = Math.max(300, Math.floor(rect.width));
+      fbCanvas.height = Math.max(240, Math.floor(rect.height));
+      const w = fbCanvas.width;
+      const h = fbCanvas.height;
+
+      fbCtx.fillStyle = "#3b0764";
+      fbCtx.fillRect(0, 0, w, h);
+
+      const padX = 36;
+      const padY = 48;
+      const boxW = Math.max(120, w - padX * 2);
+      const boxH = Math.max(100, h - padY * 2);
+
+      fbCtx.drawImage(hmCanvas, padX, padY, boxW, boxH);
+      fbCtx.strokeStyle = "#f3e8ff";
+      fbCtx.lineWidth = 2;
+      fbCtx.strokeRect(padX, padY, boxW, boxH);
+
+      // Blackboard indicator on right (+X)
+      fbCtx.fillStyle = "#f97316";
+      fbCtx.fillRect(padX + boxW - 6, padY + boxH * 0.25, 6, boxH * 0.5);
+
+      const meta = LAYERS[state.layer];
+      SENSORS.forEach((s) => {
+        const sx = padX + ((s.x / ROOM.w) + 0.5) * boxW;
+        const sy = padY + ((s.z / ROOM.d) + 0.5) * boxH;
+        fbCtx.fillStyle = "#ffffff";
+        fbCtx.beginPath();
+        fbCtx.arc(sx, sy, 6, 0, Math.PI * 2);
+        fbCtx.fill();
+        fbCtx.fillStyle = "#1e1b4b";
+        fbCtx.font = "bold 11px 'JetBrains Mono', monospace";
+        fbCtx.fillText(`${s.vals[state.layer].toFixed(meta.decimals)} ${meta.unit}`, sx + 9, sy + 4);
+      });
+    }
+
+    // Three.js Scene setup
+    let scene, camera, renderer, controls, heatmapTexture, firstRowGroup, rearLightMeshes = [];
+    let threeReady = false;
+
+    try {
+      const THREE = await import("https://esm.sh/three@0.165.0");
+      const { OrbitControls } = await import("https://esm.sh/three@0.165.0/examples/jsm/controls/OrbitControls.js");
+
+      const canvas3d = document.getElementById("three-canvas");
+      renderer = new THREE.WebGLRenderer({ canvas: canvas3d, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x1a0b2e);
+
+      camera = new THREE.PerspectiveCamera(45, canvas3d.clientWidth / canvas3d.clientHeight, 0.1, 100);
+      camera.position.set(0, 7.2, 10.2);
+
+      controls = new OrbitControls(camera, canvas3d);
+      controls.enableDamping = true;
+      controls.target.set(0, 0.9, 0);
+      controls.maxPolarAngle = Math.PI * 0.49;
+
+      // Lights
+      const ambient = new THREE.AmbientLight(0xffffff, 0.85);
+      scene.add(ambient);
+      const dirLight = new THREE.DirectionalLight(0xffedd5, 1.15);
+      dirLight.position.set(-5, 9, 5);
+      scene.add(dirLight);
+
+      // Floor + grid (9m x 6m)
+      const floorGeo = new THREE.PlaneGeometry(ROOM.w, ROOM.d);
+      const floorMat = new THREE.MeshStandardMaterial({ color: 0xf3e8ff, roughness: 0.85 });
+      const floor = new THREE.Mesh(floorGeo, floorMat);
+      floor.rotation.x = -Math.PI / 2;
+      scene.add(floor);
+
+      const grid = new THREE.GridHelper(ROOM.w, 18, 0xf97316, 0x9333ea);
+      grid.position.y = 0.005;
+      grid.scale.z = ROOM.d / ROOM.w;
+      scene.add(grid);
+
+      // Semi-transparent walls
+      const wallMat = new THREE.MeshStandardMaterial({
+        color: 0xf3e8ff,
+        transparent: true,
+        opacity: 0.22,
+        side: THREE.DoubleSide,
+        roughness: 0.6
+      });
+
+      const backWall = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.w, ROOM.h), wallMat);
+      backWall.position.set(0, ROOM.h / 2, -ROOM.d / 2);
+      scene.add(backWall);
+
+      const frontWall = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.w, ROOM.h), wallMat);
+      frontWall.position.set(0, ROOM.h / 2, ROOM.d / 2);
+      scene.add(frontWall);
+
+      const leftWall = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.d, ROOM.h), wallMat);
+      leftWall.rotation.y = Math.PI / 2;
+      leftWall.position.set(-ROOM.w / 2, ROOM.h / 2, 0);
+      scene.add(leftWall);
+
+      const rightWall = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.d, ROOM.h), wallMat);
+      rightWall.rotation.y = -Math.PI / 2;
+      rightWall.position.set(ROOM.w / 2, ROOM.h / 2, 0);
+      scene.add(rightWall);
+
+      // Windows + Radiators along window wall (z = -ROOM.d/2)
+      const winMat = new THREE.MeshBasicMaterial({ color: 0xc084fc, transparent: true, opacity: 0.55 });
+      const radMat = new THREE.MeshStandardMaterial({ color: 0xfff7ed, metalness: 0.25, roughness: 0.5 });
+      [-2.6, 0.0, 2.6].forEach((wx) => {
+        const win = new THREE.Mesh(new THREE.BoxGeometry(1.7, 1.35, 0.08), winMat);
+        win.position.set(wx, 1.75, -ROOM.d / 2 + 0.02);
+        scene.add(win);
+
+        const rad = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.55, 0.16), radMat);
+        rad.position.set(wx, 0.42, -ROOM.d / 2 + 0.12);
+        scene.add(rad);
+      });
+
+      // Door moved to the front/right-front area adjacent to the front right desk row
+      const door = new THREE.Mesh(
+        new THREE.BoxGeometry(0.95, 2.1, 0.1),
+        new THREE.MeshStandardMaterial({ color: 0x6b21a8 })
+      );
+      door.position.set(3.25, 1.05, ROOM.d / 2 - 0.04);
+      scene.add(door);
+
+      // Blackboard centered on the front (+X) wall
+      const board = new THREE.Mesh(
+        new THREE.BoxGeometry(0.1, 1.3, 3.2),
+        new THREE.MeshStandardMaterial({ color: 0x3b0764 })
+      );
+      board.position.set(ROOM.w / 2 - 0.12, 1.55, 0.0);
+      scene.add(board);
+
+      // Teacher desk moved to the left-front area near the front left desk row (without overlapping desks)
+      const tDesk = new THREE.Mesh(
+        new THREE.BoxGeometry(0.75, 0.76, 1.35),
+        new THREE.MeshStandardMaterial({ color: 0xea580c })
+      );
+      tDesk.position.set(3.45, 0.38, -2.15);
+      scene.add(tDesk);
+
+      // 3 rows across Z (-1.85, 0.0, 1.85) x 5 two-seater desks along X (rotated 90° around Y toward +X blackboard)
+      const deskMat = new THREE.MeshStandardMaterial({ color: 0xf97316 });
+      const chairMat = new THREE.MeshStandardMaterial({ color: 0x581c87 });
+      firstRowGroup = new THREE.Group();
+      scene.add(firstRowGroup);
+
+      // 3 rows along Z (row 0 is nearest window wall at z = -2.05)
+      const rowZPositions = [-2.05, 0.0, 2.05];
+      // 5 two-seater desks along X from back (-2.6) to front (+2.2)
+      const deskXPositions = [-2.6, -1.4, -0.2, 1.0, 2.2];
+
+      rowZPositions.forEach((rz, rIdx) => {
+        deskXPositions.forEach((dx) => {
+          const unit = new THREE.Group();
+
+          // Two-seater desk tabletop (wider along Z for two students, depth along X)
+          const top = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.05, 1.05), deskMat);
+          top.position.set(0, 0.74, 0);
+          unit.add(top);
+
+          // Four desk legs
+          const legCoords = [
+            [-0.25, -0.46],
+            [-0.25,  0.46],
+            [ 0.25, -0.46],
+            [ 0.25,  0.46]
+          ];
+          legCoords.forEach(([lx, lz]) => {
+            const leg = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.72, 0.05), chairMat);
+            leg.position.set(lx, 0.36, lz);
+            unit.add(leg);
+          });
+
+          // Two paired chairs behind desk (-X side) facing forward toward blackboard (+X)
+          [-0.26, 0.26].forEach((czOffset) => {
+            const seat = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.045, 0.4), chairMat);
+            seat.position.set(-0.46, 0.45, czOffset);
+            unit.add(seat);
+
+            const backrest = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.36, 0.4), chairMat);
+            backrest.position.set(-0.64, 0.63, czOffset);
+            unit.add(backrest);
+          });
+
+          // Rotate 90 degrees around Y so orientation aligns explicitly as a 90° rotated assembly facing +X
+          unit.rotation.y = Math.PI / 2;
+          unit.rotation.y = 0;
+          unit.position.set(dx, 0, rz);
+
+          if (rIdx === 0) firstRowGroup.add(unit);
+          else scene.add(unit);
+        });
+      });
+
+      // 6 ceiling lamps (2x3)
+      [-2.2, 0.2, 2.6].forEach((lx) => {
+        [-1.4, 1.4].forEach((lz, zIdx) => {
+          const lampMat = new THREE.MeshBasicMaterial({ color: 0xffedd5 });
+          const lamp = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.08, 0.45), lampMat);
+          lamp.position.set(lx, ROOM.h - 0.1, lz);
+          scene.add(lamp);
+          if (zIdx === 1) rearLightMeshes.push(lampMat);
+        });
+      });
+
+      // IDW Heatmap Plane at ~1.1m height (student breathing zone)
+      renderHeatmapCanvas();
+      heatmapTexture = new THREE.CanvasTexture(hmCanvas);
+      const hmGeo = new THREE.PlaneGeometry(ROOM.w - 0.2, ROOM.d - 0.2);
+      const hmMat = new THREE.MeshBasicMaterial({
+        map: heatmapTexture,
+        transparent: true,
+        opacity: 0.86,
+        side: THREE.DoubleSide,
+        depthWrite: false
+      });
+      const hmPlane = new THREE.Mesh(hmGeo, hmMat);
+      hmPlane.rotation.x = -Math.PI / 2;
+      hmPlane.position.y = 1.1;
+      scene.add(hmPlane);
+
+      // 4 Sensor beacons
+      SENSORS.forEach((s) => {
+        const beacon = new THREE.Mesh(
+          new THREE.SphereGeometry(0.14, 16, 16),
+          new THREE.MeshStandardMaterial({ color: 0xfb923c, emissive: 0xea580c, emissiveIntensity: 0.45 })
+        );
+        beacon.position.set(s.x, 1.25, s.z);
+        scene.add(beacon);
+      });
+
+      function resize3D() {
+        const parent = canvas3d.parentElement;
+        if (!parent) return;
+        const w = parent.clientWidth;
+        const h = parent.clientHeight;
+        if (w > 0 && h > 0) {
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h, false);
+        }
+      }
+
+      window.addEventListener("resize", resize3D);
+      resize3D();
+
+      document.getElementById("btn-reset-view").addEventListener("click", () => {
+        camera.position.set(0, 7.2, 10.2);
+        controls.target.set(0, 0.9, 0);
+        controls.update();
+      });
+
+      document.getElementById("btn-top-view").addEventListener("click", () => {
+        camera.position.set(0, 12.2, 0.01);
+        controls.target.set(0, 0.5, 0);
+        controls.update();
+      });
+
+      function animate3D() {
+        requestAnimationFrame(animate3D);
+        controls.update();
+        renderer.render(scene, camera);
+      }
+      animate3D();
+      threeReady = true;
+    } catch (err) {
+      useFallback2D = true;
+      document.getElementById("three-canvas").style.display = "none";
+      fbCanvas.style.display = "block";
+      document.getElementById("scene-hint-chip").textContent = "2D-режим тепловой карты";
+      window.addEventListener("resize", renderFallback2D);
+    }
+
+    function updateSceneVisuals() {
+      renderHeatmapCanvas();
+      if (threeReady && heatmapTexture) {
+        heatmapTexture.needsUpdate = true;
+        if (firstRowGroup) {
+          // Shift window-side 1st row inward toward center (+Z) when toggled
+          firstRowGroup.position.z = state.firstRowShifted ? 0.35 : 0;
+        }
+        rearLightMeshes.forEach((mat) => {
+          mat.color.setHex(state.rearLightsBoost ? 0xffffff : 0xffedd5);
+        });
+      }
+      if (useFallback2D) {
+        renderFallback2D();
+      }
+
+      const meta = LAYERS[state.layer];
+      document.getElementById("legend-min").textContent = `${meta.min} ${meta.unit}`;
+      document.getElementById("legend-max").textContent = `${meta.max} ${meta.unit}`;
+      document.getElementById("legend-norm").textContent = meta.normText;
+      document.getElementById("active-layer-label").textContent = meta.label;
+      document.getElementById("sim-clock").textContent = `${state.minute.toFixed(0)} мин`;
+      document.getElementById("scene-status-chip").textContent =
+        `Урок: ${state.minute.toFixed(0)} мин • ${state.windowsOpen ? "Проветривание" : "Окна закрыты"}`;
+    }
+
+    function updateAllUI() {
+      updateKPIs();
+      syncSliderValues();
+      updateRecommendations();
+      drawTrendChart();
+      updateSceneVisuals();
+    }
+
+    // Layer tabs
+    document.querySelectorAll(".layer-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".layer-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.layer = btn.dataset.layer;
+        buildSliders();
+        updateAllUI();
+      });
+    });
+
+    // Simulation & Presets
+    const btnPlay = document.getElementById("btn-play");
+    btnPlay.addEventListener("click", () => {
+      state.playing = !state.playing;
+      btnPlay.textContent = state.playing ? "Пауза" : "Старт";
+    });
+
+    document.querySelectorAll(".speed-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active-mode"));
+        btn.classList.add("active-mode");
+        state.speed = parseFloat(btn.dataset.speed);
+      });
+    });
+
+    function resetHistoryFromCurrent() {
+      state.history.co2 = [avgVal("co2")];
+      state.history.temp = [avgVal("temp")];
+      state.history.light = [avgVal("light")];
+      state.history.noise = [avgVal("noise")];
+    }
+
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = btn.dataset.preset;
+        state.windowsOpen = false;
+        if (p === "start") {
+          state.minute = 0;
+          SENSORS[0].vals = { co2: 560, temp: 22.8, light: 540, noise: 41 };
+          SENSORS[1].vals = { co2: 540, temp: 21.2, light: 360, noise: 43 };
+          SENSORS[2].vals = { co2: 550, temp: 21.5, light: 410, noise: 46 };
+          SENSORS[3].vals = { co2: 530, temp: 20.6, light: state.rearLightsBoost ? 380 : 245, noise: 39 };
+        } else if (p === "mid") {
+          state.minute = 30;
+          SENSORS[0].vals = { co2: 1090, temp: 24.4, light: 580, noise: 47 };
+          SENSORS[1].vals = { co2: 1060, temp: 22.8, light: 380, noise: 50 };
+          SENSORS[2].vals = { co2: 1040, temp: 22.9, light: 420, noise: 53 };
+          SENSORS[3].vals = { co2: 1020, temp: 22.1, light: state.rearLightsBoost ? 385 : 250, noise: 46 };
+        } else if (p === "end") {
+          state.minute = 45;
+          SENSORS[0].vals = { co2: 1380, temp: 25.2, light: 560, noise: 54 };
+          SENSORS[1].vals = { co2: 1340, temp: 23.5, light: 375, noise: 56 };
+          SENSORS[2].vals = { co2: 1310, temp: 23.4, light: 415, noise: 59 };
+          SENSORS[3].vals = { co2: 1290, temp: 22.6, light: state.rearLightsBoost ? 380 : 245, noise: 52 };
+        } else if (p === "aired") {
+          state.minute = 52;
+          state.windowsOpen = true;
+          SENSORS[0].vals = { co2: 560, temp: 19.4, light: 550, noise: 44 };
+          SENSORS[1].vals = { co2: 580, temp: 19.8, light: 375, noise: 43 };
+          SENSORS[2].vals = { co2: 590, temp: 20.1, light: 410, noise: 45 };
+          SENSORS[3].vals = { co2: 600, temp: 19.9, light: state.rearLightsBoost ? 380 : 250, noise: 41 };
+        }
+        resetHistoryFromCurrent();
+        updateAllUI();
+      });
+    });
+
+    document.getElementById("act-air").addEventListener("click", () => {
+      state.windowsOpen = true;
+      state.minute = Math.min(90, state.minute + 7);
+      SENSORS.forEach((s) => {
+        s.vals.co2 = Math.max(460, Math.round(s.vals.co2 * 0.44));
+        s.vals.temp = Math.max(18.5, Number((s.vals.temp - 2.2).toFixed(1)));
+      });
+      state.history.co2.push(avgVal("co2"));
+      state.history.temp.push(avgVal("temp"));
+      state.history.light.push(avgVal("light"));
+      state.history.noise.push(avgVal("noise"));
+      updateAllUI();
+    });
+
+    document.getElementById("act-light").addEventListener("click", () => {
+      state.rearLightsBoost = !state.rearLightsBoost;
+      SENSORS[3].vals.light = state.rearLightsBoost ? 380 : 245;
+      state.history.light.push(avgVal("light"));
+      updateAllUI();
+    });
+
+    document.getElementById("act-desk").addEventListener("click", () => {
+      state.firstRowShifted = !state.firstRowShifted;
+      SENSORS[0].vals.temp = state.firstRowShifted ? 22.4 : 25.2;
+      state.history.temp.push(avgVal("temp"));
+      updateAllUI();
+    });
+
+    // Tick simulation every 1.2s
+    setInterval(() => {
+      if (!state.playing) return;
+      const dtMin = 0.25 * state.speed;
+      state.minute = (state.minute + dtMin) % 61;
+
+      SENSORS.forEach((s, idx) => {
+        if (!state.windowsOpen && state.minute > 0) {
+          s.vals.co2 = Math.min(2200, Math.round(s.vals.co2 + 4.3 * state.speed));
+          s.vals.temp = Math.min(27.5, Number((s.vals.temp + 0.04 * state.speed).toFixed(1)));
+        } else if (state.windowsOpen) {
+          s.vals.co2 = Math.max(450, Math.round(s.vals.co2 - 18 * state.speed));
+          s.vals.temp = Math.max(18.2, Number((s.vals.temp - 0.08 * state.speed).toFixed(1)));
+          if (avgVal("co2") <= 580) state.windowsOpen = false;
+        }
+        const jitter = Math.sin(state.minute * 1.7 + idx) * 2;
+        s.vals.noise = Math.max(32, Math.min(72, Math.round(44 + jitter)));
+      });
+
+      state.history.co2.push(avgVal("co2"));
+      state.history.temp.push(avgVal("temp"));
+      state.history.light.push(avgVal("light"));
+      state.history.noise.push(avgVal("noise"));
+      if (state.history.co2.length > 45) {
+        ["co2", "temp", "light", "noise"].forEach(k => state.history[k].shift());
+      }
+
+      updateAllUI();
+    }, 1200);
+
+    buildSliders();
+    updateAllUI();
+  </script>
+</body>
+</html>
